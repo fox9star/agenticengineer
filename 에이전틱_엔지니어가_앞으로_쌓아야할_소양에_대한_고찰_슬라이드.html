@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>에이전틱 엔지니어가 앞으로 쌓아야 할 소양에 대한 고찰 — 학술 발표 슬라이드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <style>
+    :root {
+      --stage-bg: #0b1120;
+      --slide-bg: #ffffff;
+      --slide-dark: #0f172a;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+      --violet-border: #ddd6fe;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--stage-bg);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      overflow: hidden;
+      user-select: text;
+    }
+
+    /* Presentation Stage */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 20%, #172554 0%, #0b1120 65%);
+    }
+
+    .stage.light-ambient {
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    /* Individual Slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      background: var(--slide-bg);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(2, 6, 23, 0.55);
+      padding: 42px 54px 48px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 0.22s ease-out;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dark Cover / Closing Slide Theme */
+    .slide.slide-dark {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #0f172a 100%);
+      color: #f8fafc;
+    }
+
+    /* Slide Header & Footer */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .slide-dark .slide-top {
+      border-bottom-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .slide-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-dark .slide-kicker {
+      color: #93c5fd;
+    }
+
+    .slide-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .slide-dark .slide-tag {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    h2.slide-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .slide-dark h2.slide-title {
+      color: #ffffff;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .slide-dark .slide-footer {
+      color: #94a3b8;
+    }
+
+    /* Typography & Utility Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-2-wide-left {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-blue { background: var(--primary-soft); border-color: var(--primary-border); }
+    .card-teal { background: var(--teal-soft); border-color: var(--teal-border); }
+    .card-violet { background: var(--violet-soft); border-color: var(--violet-border); }
+    .card-amber { background: var(--amber-soft); border-color: var(--amber-border); }
+
+    .card-dark {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-blue .card-title { color: var(--primary-dark); }
+    .card-teal .card-title { color: #115e59; }
+    .card-violet .card-title { color: #4c1d95; }
+    .card-amber .card-title { color: #92400e; }
+    .card-dark .card-title { color: #93c5fd; font-size: 15.5px; }
+
+    .card p, .card li {
+      font-size: 14.8px;
+      line-height: 1.62;
+      color: var(--text-body);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    .card ul, .card ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .callout {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .callout strong { color: #93c5fd; }
+
+    .callout-soft {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 18px;
+      font-size: 15px;
+      line-height: 1.58;
+      color: #1e293b;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .pill-blue { background: #dbeafe; color: #1e3a8a; }
+    .pill-teal { background: #ccfbf1; color: #115e59; }
+    .pill-violet { background: #ede9fe; color: #4c1d95; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+
+    code {
+      font-family: "JetBrains Mono", "Consolas", "D2Coding", monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Tables in Slides */
+    table.slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.6px;
+      line-height: 1.48;
+      border-top: 2px solid #0f172a;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    table.slide-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1.5px solid #94a3b8;
+    }
+
+    table.slide-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-body);
+      word-break: keep-all;
+    }
+
+    table.slide-table tr:last-child td { border-bottom: none; }
+
+    /* Equation Box */
+    .eq-banner {
+      background: #f8fafc;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .eq-small {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .math-inline math, .eq-banner math, .eq-small math {
+      font-family: "Cambria Math", "STIX Two Math", serif;
+    }
+
+    /* Cover Slide Specific */
+    .cover-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #bfdbfe;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    h1.cover-title {
+      font-size: 42px;
+      line-height: 1.28;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      word-break: keep-all;
+    }
+
+    .cover-sub {
+      font-size: 19px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin: 0;
+      max-width: 960px;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 14.5px;
+      color: #e2e8f0;
+    }
+
+    .cover-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .cover-keywords span {
+      font-size: 12.5px;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f8fafc;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+    }
+
+    .controls-bar:hover, .controls-bar.visible {
+      opacity: 1;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .ctrl-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+      color: #93c5fd;
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #3b82f6;
+      transition: width 0.2s ease;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(860px, 92vw);
+      max-height: 180px;
+      overflow-y: auto;
+      z-index: 95;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      color: #e2e8f0;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+
+    .notes-drawer.open {
+      display: block;
+    }
+
+    .notes-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+
+    /* Grid Overview Overlay */
+    .overview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 23, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 28px 36px 80px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .overview-overlay.open {
+      display: block;
+    }
+
+    .overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .overview-header h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .thumb-card {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .thumb-card:hover {
+      border-color: #60a5fa;
+      transform: translateY(-2px);
+    }
+
+    .thumb-card.current {
+      border-color: #3b82f6;
+      background: #172554;
+    }
+
+    .thumb-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .thumb-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .thumb-kicker {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* Print Mode: One Landscape Slide Per Page */
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      html, body {
+        width: auto;
+        height: auto;
+        overflow: visible;
+        background: #ffffff;
+      }
+      .stage {
+        display: block;
+        width: auto;
+        height: auto;
+        background: none;
+      }
+      .deck-viewport {
+        width: auto;
+        height: auto;
+        transform: none !important;
+      }
+      .slide {
+        position: relative;
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+      }
+      .controls-bar, .notes-drawer, .overview-overlay {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <main class="deck-viewport" id="deckViewport" aria-label="프레젠테이션 슬라이드">
+
+      <!-- SLIDE 1: Cover -->
+      <section class="slide slide-dark active" data-title="표지: 에이전틱 엔지니어의 소양" data-notes="인공지능 전공 박사과정 관점에서, 단순 프롬프트나 바이브 코딩을 넘어 에이전틱 시스템 시대에 엔지니어와 연구자가 갖추어야 할 본질적 소양을 6-튜플 형식 모델과 5대 핵심 소양 프레임워크로 제안하는 발표입니다.">
+        <div class="cover-center" style="display: grid; grid-template-columns: 1.22fr 0.78fr; align-items: center; gap: 30px;">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="cover-badge">AI PH.D. POSITION &amp; CONCEPTUAL SEMINAR · 2026</div>
+            <h1 class="cover-title" style="font-size: 38px;">에이전틱 엔지니어가 앞으로<br />쌓아야 할 소양에 대한 고찰</h1>
+            <p class="cover-sub" style="font-size: 17.5px;">확률적 추론 시대의 시스템 아키텍처, 검증, 그리고 인지적 거버넌스<br />
+              <span style="font-size: 14.5px; color: #94a3b8;">A Study on the Core Competencies Required for Future Agentic Engineers</span>
+            </p>
+            <div class="cover-keywords">
+              <span>Agentic Engineering</span>
+              <span>Software 3.0 &amp; SASE</span>
+              <span>Context &amp; Harness Engineering</span>
+              <span>Stochastic V&amp;V</span>
+              <span>Ironies of Automation</span>
+            </div>
+            <div class="cover-meta">
+              <div><strong>발표자:</strong> [저자명 기입] (인공지능 전공 박사과정)</div>
+              <div><strong>소속:</strong> [소속 기관 및 연구실 기입]</div>
+              <div><strong>일자:</strong> 2026년 12월 30일</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center;">
+            <img src="images/fig_cover_agentic_orchestra.svg" alt="에이전틱 엔지니어 오케스트레이션 일러스트" style="width: 100%; max-height: 470px; object-fit: contain;" />
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>단축키: ← / → 슬라이드 이동 · G 전체 보기 · N 발표자 노트 · F 전체화면 · T 배경 전환</span>
+          <span>01 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Research Background -->
+      <section class="slide" data-title="1. 연구 배경: 코드 한계비용 0의 시대" data-notes="ReAct부터 SWE-agent까지 LLM이 추론 엔진으로 자리매김하면서, 코드 작성의 한계 비용이 0에 수렴하고 있습니다. 이제 엔지니어의 가치는 구문 암기나 상용구 작성이 아니라 문제 명세와 검증으로 이동하고 있습니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">01 · Introduction &amp; Background</span>
+          <span class="slide-tag">확률적 추론 시대의 도래</span>
+        </div>
+        <h2 class="slide-title">연구 배경: 코드 작성 비용의 붕괴와 엔지니어링의 정체성 전환</h2>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card card-blue">
+              <h3 class="card-title"><span class="pill pill-blue">변화</span> 정적 코딩에서 런타임 추론 엔진으로</h3>
+              <ul>
+                <li><strong>도구·환경 상호작용형 에이전트의 부상:</strong> ReAct(2023), Toolformer(2023), Reflexion(2023), SWE-agent(2024)를 거쳐 LLM이 터미널·파일시스템·테스트 러너를 직접 제어</li>
+                <li><strong>일시적 코드(Ephemeral Code)의 증식:</strong> 인간이 영구 로직을 코딩하던 시대에서, 에이전트가 런타임에 코드를 동적 생성·검증·폐기하는 체제로 전환 (Welsh, 2023; Cao, 2026)</li>
+                <li><strong>코드 생성 한계비용(Marginal Cost) → 0:</strong> 구현 속도 자체는 더 이상 핵심 경쟁력이 아님</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="card-title"><span class="pill">위기</span> 기존 엔지니어링 역량의 가치 재편</h3>
+              <ul>
+                <li><strong>가치 하락 역량:</strong> 구문 숙달도(Syntactic Fluency), 수작업 상용구 구현, 단순 CRUD 조립, 단편적 디버깅</li>
+                <li><strong>신규 핵심 병목:</strong>
+                  <ol style="margin-top: 6px;">
+                    <li>모호한 연구·비즈니스 의도를 검증 가능한 명세로 변환</li>
+                    <li>확률적 모델의 실패 모드를 결정론적 환경으로 봉쇄</li>
+                    <li>다중 에이전트 협업 파이프라인의 안전성·신뢰성 보증</li>
+                  </ol>
+                </li>
+                <li><em>"개발은 코드 저작(Authoring)에서 아키텍처·V&amp;V 감독으로 이동 중"</em> (Kang et al., 2026)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <div><strong>핵심 테제 (Core Thesis):</strong> 에이전틱 엔지니어의 소양은 '구현 능력의 대체'가 아니라, <strong>확률적 추론 기판을 결정론적 하네스·검증 평면 안에 구속·조율하는 시스템 메타-엔지니어링 역량</strong>이다.</div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>02 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Problem Statement & RQs -->
+      <section class="slide" data-title="2. 문제 제기: 바이브 코딩의 종언과 연구 질문" data-notes="바이브 코딩은 컨텍스트 부패, 연쇄 실패 루프, 멀티 에이전트 조율 한계로 인해 프로덕션과 엄밀한 연구에서 즉시 무너집니다. 본 연구는 이 문제의식을 3가지 연구 질문으로 구체화했습니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">01 · Problem Statement &amp; RQs</span>
+          <span class="slide-tag">Vibe Coding → Agentic Engineering</span>
+        </div>
+        <h2 class="slide-title">문제 제기: '바이브 코딩'의 한계와 3대 연구 질문</h2>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card card-amber">
+              <h3 class="card-title">① 컨텍스트 부패 · 붕괴</h3>
+              <p>대화가 길어질수록 불필요한 로그가 누적되어 주의가 분산되는 <strong>Context Rot</strong> 및 반복 요약 중 세부 규칙이 증발하는 <strong>Context Collapse</strong> 발생 (Zhang et al., 2025)</p>
+            </div>
+            <div class="card card-amber">
+              <h3 class="card-title">② 연쇄 실패 &amp; 기술 부채</h3>
+              <p>검증 오라클 없이 자율 수정 루프가 돌 경우, 인간이 독해할 수 없는 속도로 미묘한 논리적 환각, 보안 취약점, 스파게티 아키텍처가 증식 (OWASP, 2025; Park, 2026)</p>
+            </div>
+            <div class="card card-amber">
+              <h3 class="card-title">③ SASE 조율 불가</h3>
+              <p>개인 '에이전틱 코딩'을 넘어 팀·조직·다중 에이전트가 협업하는 <strong>SE 3.0(SASE)</strong> 단계에서는 즉흥적 프롬프트 감각만으로 통제 불가 (Hassan et al., 2025; Hoda, 2025)</p>
+            </div>
+          </div>
+
+          <div class="card" style="flex: 1;">
+            <h3 class="card-title">본 논문의 3대 연구 질문 (Research Questions)</h3>
+            <ul>
+              <li><strong>RQ1 (패러다임 전환과 인지적 역설):</strong> 전통적 SW/ML 엔지니어링에서 에이전틱 엔지니어링으로의 전이는 시스템 통제권과 인간 인지 부하 구조를 어떻게 변화시키는가?</li>
+              <li><strong>RQ2 (형식적 구조와 핵심 소양):</strong> 에이전틱 시스템의 아키텍처 구성 요소에 대응하여, 미래의 에이전틱 엔지니어가 갖추어야 할 핵심 소양 분류 체계(Taxonomy)는 어떻게 정의되는가?</li>
+              <li><strong>RQ3 (성숙도 경로 및 박사급 연구 의제):</strong> 제안된 소양 체계는 엔지니어 성장 경로, AI 대학원 교육, 그리고 향후 박사급 연구 난제에 어떠한 함의를 제공하는가?</li>
+            </ul>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>03 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Software 1.0 -> 3.0 & SASE -->
+      <section class="slide" data-title="3. 거시적 패러다임: Software 3.0 &amp; SASE" data-notes="Karpathy의 Software 3.0 비유와 Cao의 Agent-as-a-Service, 그리고 Hassan 등의 SASE 프레임워크를 통해 인간이 '지휘 환경(ACE)'에서 의도를 설계하고 에이전트가 '실행 환경(AEE)'에서 MRP를 산출하는 구조를 확인합니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">02 · Theoretical Background</span>
+          <span class="slide-tag">Software 1.0 → 3.0 → AaaS</span>
+        </div>
+        <h2 class="slide-title">거시적 패러다임 이행: Software 3.0과 구조화된 에이전틱 공학(SASE)</h2>
+        <div class="slide-body">
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <img src="images/fig_paradigm_evolution.svg" alt="Software 1.0에서 3.0 및 SASE로의 패러다임 이행" style="width: 100%; max-height: 255px; object-fit: contain;" />
+          </div>
+
+          <div class="grid-2" style="flex: 1;">
+            <div class="card card-teal">
+              <h3 class="card-title">SASE: 환경의 이원화 (Hassan et al., 2025)</h3>
+              <ul>
+                <li><strong>ACE (Agent Command Environment):</strong> 인간이 의도·제약·오케스트레이션을 지휘</li>
+                <li><strong>AEE (Agent Execution Environment):</strong> 에이전트가 자율 실행 후 <strong>병합 준비 패키지(MRP)</strong>로 결과와 검증 근거를 보고</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="card-title">코드 너머의 전체 공정 (Hoda, 2025; Cao, 2026)</h3>
+              <ul>
+                <li>단순 코드 생성을 넘어 요구공학, 아키텍처, 사회-기술적 팀 협업 전체를 재설계하는 <strong>Whole-of-Process</strong> 관점</li>
+                <li>모델=CPU · 컨텍스트=RAM · 명세=코드 체제 하의 <strong>의사결정 복잡도 추상화</strong> (Karpathy, 2025)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>04 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Prompt -> Context -> Harness -->
+      <section class="slide" data-title="4. 엔지니어링 진화: 프롬프트 → 컨텍스트 → 하네스" data-notes="2022년 프롬프트 엔지니어링에서 2025년 컨텍스트 엔지니어링, 2026년 하네스 엔지니어링으로 진화한 궤적입니다. 특히 하시모토의 '실수를 말로 타이르지 말고 환경으로 막아라'는 원칙이 핵심입니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">02 · Engineering Paradigm Evolution</span>
+          <span class="slide-tag">2022–2026 진화 궤적</span>
+        </div>
+        <h2 class="slide-title">AI 엔지니어링의 3단계 진화: 프롬프트 → 컨텍스트 → 하네스</h2>
+        <div class="slide-body">
+          <table class="slide-table" style="flex: 1;">
+            <thead>
+              <tr>
+                <th style="width: 15%;">비교 차원</th>
+                <th style="width: 26%;">1기: 프롬프트 엔지니어링<br /><span style="font-weight: 500; color: #64748b;">(2022–2024)</span></th>
+                <th style="width: 29%;">2기: 컨텍스트 엔지니어링<br /><span style="font-weight: 500; color: #0369a1;">(2025)</span></th>
+                <th style="width: 30%;">3기: 하네스 엔지니어링<br /><span style="font-weight: 500; color: #0f766e;">(2026–)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>핵심 질문</strong></td>
+                <td>"지시를 어떤 문장으로 표현할 것인가?"</td>
+                <td>"매 스텝 유한한 창에 어떤 정보를 적시에 적재할 것인가?"</td>
+                <td>"장시간 안전·일관 작동을 위해 모델 바깥의 디지털 OS를 어떻게 구축할 것인가?"</td>
+              </tr>
+              <tr>
+                <td><strong>주요 조작 대상</strong></td>
+                <td>단일 프롬프트, CoT, Few-shot 예시</td>
+                <td>작업 메모리, RAG, <code>SKILL.md</code> / AKU, 이력 압축 정책</td>
+                <td>도구 스키마(ACI), 샌드박스, CI 오라클, 초기화기, Git/상태 영속 계층</td>
+              </tr>
+              <tr>
+                <td><strong>시간적 지평</strong></td>
+                <td>단일 턴 / 단기 대화</td>
+                <td>중기 다중 턴 상호작용</td>
+                <td>다중 세션 및 장기 실행(Hours–Days) 자율 루프</td>
+              </tr>
+              <tr>
+                <td><strong>주요 실패 양상</strong></td>
+                <td>출력 편차, 지시 해석 모호성</td>
+                <td>토큰 고갈, Context Rot, 축약 편향(Brevity Bias)</td>
+                <td>무한 수정 루프, 세션 간 기억 상실, 비인가 부작용</td>
+              </tr>
+              <tr>
+                <td><strong>핵심 소양</strong></td>
+                <td>언어적 명료성, 프롬프트 직관</td>
+                <td>정보 아키텍처, 검색·압축, 지식 모듈화</td>
+                <td>OS·제어 루프 설계, 검증 자동화, 보안 경계 설정</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout-soft">
+            <strong>하네스 엔지니어링 제1원칙 (Hashimoto, 2026):</strong> <em>"에이전트가 실수를 범할 때마다, 모델에게 말로 다시 타이르는 대신 그 실수가 구조적으로 재발 불가능하도록 결정론적 도구·검증·규칙을 환경에 각인하라."</em>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>05 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Cognitive Engineering Lens -->
+      <section class="slide" data-title="5. 인지공학 토대: 자동화의 아이러니" data-notes="기술 스택만으로는 충분하지 않습니다. Bainbridge(1983)의 자동화의 아이러니와 Parasuraman(2000)의 자동화 수준 모델을 결합하면, 왜 에이전트가 고도화될수록 인간 엔지니어의 기초 역량 유지와 자율성 조율이 더 중요해지는지 설명할 수 있습니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">02 · Cognitive Systems Engineering</span>
+          <span class="slide-tag">인간 요인 및 인지적 역설</span>
+        </div>
+        <h2 class="slide-title">인지공학적 관점: 자동화의 아이러니와 자율성 수준 보정</h2>
+        <div class="slide-body">
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <img src="images/fig_ironies_cognitive_bridge.svg" alt="자동화의 아이러니와 위험 기반 자율성 보정" style="width: 100%; max-height: 285px; object-fit: contain;" />
+          </div>
+          <div class="grid-2" style="flex: 1;">
+            <div class="card card-violet" style="padding: 13px 16px;">
+              <h3 class="card-title" style="font-size: 15.5px;">Bainbridge (1983): 일상 90% 위임의 역설</h3>
+              <p style="font-size: 14px;">자동화가 실패한 10%의 고난도 예외(의미론적 환각·동시성 결함·보안 감사)를 <strong>루프 이탈(OOTL) 및 숙련도 저하</strong> 상태의 인간이 수습해야 함</p>
+            </div>
+            <div class="card card-blue" style="padding: 13px 16px;">
+              <h3 class="card-title" style="font-size: 15.5px;">Parasuraman 외 (2000): 분석·의사결정 침투</h3>
+              <p style="font-size: 14px;">에이전트가 정보 <strong>분석(2단계)과 의사결정(3단계)</strong>까지 개입함에 따라 위험 비대칭성 기반 <strong>동적 자율성 보정(Autonomy Calibration)</strong> 필수</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>06 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 6-Tuple Formal Formulation -->
+      <section class="slide" data-title="6. 에이전틱 시스템의 6-튜플 형식 정의" data-notes="이제 에이전틱 시스템을 수학적 6-튜플로 정식화합니다. 핵심은 모델 M이 고정·모듈화될수록 엔지니어가 설계하고 최적화해야 하는 자유도는 나머지 5개 튜플 요소에 집중된다는 점입니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">03 · Formal Modeling of Agentic Systems</span>
+          <span class="slide-tag">형식 정의</span>
+        </div>
+        <h2 class="slide-title">에이전틱 시스템의 6-튜플(6-Tuple) 형식화</h2>
+        <div class="slide-body">
+          <div class="eq-banner" data-tex="\mathcal{A} = \langle \mathcal{M}, \mathcal{C}_t, \mathcal{H}, \mathcal{T}, \mathcal{V}, \mathcal{G} \rangle">
+            <math display="block"><mi>𝒜</mi><mo>=</mo><mo>&#x27E8;</mo><mi>ℳ</mi><mo>,</mo><msub><mi>𝒞</mi><mi>t</mi></msub><mo>,</mo><mi>ℋ</mi><mo>,</mo><mi>𝒯</mi><mo>,</mo><mi>𝒱</mi><mo>,</mo><mi>𝒢</mi><mo>&#x27E9;</mo></math>
+          </div>
+
+          <div class="grid-3" style="flex: 1;">
+            <div class="card">
+              <h3 class="card-title"><span class="math-inline" data-tex="\mathcal{M}"><math><mi>ℳ</mi></math></span> 추론 기판</h3>
+              <p>확률적 정책 <span class="math-inline" data-tex="\pi_\theta(a_t \mid c_t)"><math><msub><mi>&#x03C0;</mi><mi>&#x03B8;</mi></msub><mo>(</mo><msub><mi>a</mi><mi>t</mi></msub><mo>&#x2223;</mo><msub><mi>c</mi><mi>t</mi></msub><mo>)</mo></math></span>. 파운데이션/추론 모델 가중치.</p>
+            </div>
+            <div class="card card-blue">
+              <h3 class="card-title"><span class="math-inline" data-tex="\mathcal{C}_t"><math><msub><mi>𝒞</mi><mi>t</mi></msub></math></span> 동적 컨텍스트</h3>
+              <p><span class="math-inline" data-tex="I_0, S_t, K_t, O_{1:t-1}"><math><msub><mi>I</mi><mn>0</mn></msub><mo>,</mo><msub><mi>S</mi><mi>t</mi></msub><mo>,</mo><msub><mi>K</mi><mi>t</mi></msub><mo>,</mo><msub><mi>O</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi><mo>-</mo><mn>1</mn></mrow></msub></math></span> 조합. 토큰 예산 <span class="math-inline" data-tex="|c_t| \le B_{\text{ctx}}"><math><mo>|</mo><msub><mi>c</mi><mi>t</mi></msub><mo>|</mo><mo>&#x2264;</mo><msub><mi>B</mi><mtext>ctx</mtext></msub></math></span> 제약 하의 SNR 극대화.</p>
+            </div>
+            <div class="card card-teal">
+              <h3 class="card-title"><span class="math-inline" data-tex="\mathcal{H}"><math><mi>ℋ</mi></math></span> 실행 하네스</h3>
+              <p>샌드박스, 세션 영속화, 컨텍스트 압축기, 초기화-실행자 루프 제어.</p>
+            </div>
+            <div class="card card-teal">
+              <h3 class="card-title"><span class="math-inline" data-tex="\mathcal{T}"><math><mi>𝒯</mi></math></span> 도구 · 상호운용 평면</h3>
+              <p>수직 연결 <strong>MCP</strong> (도구/데이터)와 수평 협업 <strong>A2A</strong> (멀티 에이전트) 인터페이스.</p>
+            </div>
+            <div class="card card-violet">
+              <h3 class="card-title"><span class="math-inline" data-tex="\mathcal{V}"><math><mi>𝒱</mi></math></span> 검증 오라클</h3>
+              <p>궤적 <span class="math-inline" data-tex="\tau_{0:t}"><math><msub><mi>&#x03C4;</mi><mrow><mn>0</mn><mo>:</mo><mi>t</mi></mrow></msub></math></span> 및 산출물 검증: 정적 분석, 테스트 스위트, 형식 검사기.</p>
+            </div>
+            <div class="card card-amber">
+              <h3 class="card-title"><span class="math-inline" data-tex="\mathcal{G}"><math><mi>𝒢</mi></math></span> 거버넌스 · 보안 경계</h3>
+              <p>NHI 최소 권한, 동적 감쇠, 비용·루프 상한(<span class="math-inline" data-tex="B_{\text{cost}}, T_{\max}"><math><msub><mi>B</mi><mtext>cost</mtext></msub><mo>,</mo><msub><mi>T</mi><mo>max</mo></msub></math></span>), 승인 게이트.</p>
+            </div>
+          </div>
+
+          <div class="eq-small" data-tex="a_t \sim \pi_\theta(\cdot \mid c_t)\;\text{ s.t. }\;a_t \in \mathcal{G}(\text{state}_t), \quad o_t = \mathcal{H}.\text{exec}(\mathcal{T}, a_t), \quad v_t = \mathcal{V}(\tau_{0:t}, o_t), \quad c_{t+1} = \mathcal{H}.\text{curate}(c_t, a_t, o_t, v_t; B_{\text{ctx}})">
+            <math display="block"><msub><mi>a</mi><mi>t</mi></msub><mo>&#x223C;</mo><msub><mi>&#x03C0;</mi><mi>&#x03B8;</mi></msub><mo>(</mo><mo>&#x22C5;</mo><mo>&#x2223;</mo><msub><mi>c</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.5em" /><mtext>s.t.&#x00A0;</mtext><msub><mi>a</mi><mi>t</mi></msub><mo>&#x2208;</mo><mi>𝒢</mi><mo>(</mo><msub><mtext>state</mtext><mi>t</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em" /><msub><mi>o</mi><mi>t</mi></msub><mo>=</mo><mi>ℋ</mi><mo>.</mo><mtext>exec</mtext><mo>(</mo><mi>𝒯</mi><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em" /><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><mi>𝒱</mi><mo>(</mo><msub><mi>&#x03C4;</mi><mrow><mn>0</mn><mo>:</mo><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>o</mi><mi>t</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em" /><msub><mi>c</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>ℋ</mi><mo>.</mo><mtext>curate</mtext><mo>(</mo><msub><mi>c</mi><mi>t</mi></msub><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo>,</mo><msub><mi>o</mi><mi>t</mi></msub><mo>,</mo><msub><mi>v</mi><mi>t</mi></msub><mo>;</mo><msub><mi>B</mi><mtext>ctx</mtext></msub><mo>)</mo></math>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>07 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Closed-loop Control Architecture -->
+      <section class="slide" data-title="7. 6-튜플 폐루프 제어 아키텍처" data-notes="이 다이어그램은 에이전틱 엔지니어가 모델 M 자체보다 바깥의 5개 요소(C_t, H, T, V, G)를 공진화시키는 메타-엔지니어임을 직관적으로 보여줍니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">03 · Closed-Loop Architecture</span>
+          <span class="slide-tag">엔지니어링 무게중심의 이동</span>
+        </div>
+        <h2 class="slide-title">에이전틱 시스템의 폐루프 제어 구조와 설계 자유도</h2>
+        <div class="slide-body">
+          <div class="grid-2-wide-left" style="align-items: center;">
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; height: 100%; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 740 500" style="width: 100%; max-height: 500px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="폐루프 아키텍처">
+                <defs>
+                  <marker id="s-arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a" />
+                  </marker>
+                  <marker id="s-arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                  <marker id="s-arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+                  </marker>
+                </defs>
+
+                <!-- Human -->
+                <rect x="175" y="12" width="390" height="50" rx="9" fill="#0f172a" />
+                <text x="370" y="33" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">인간 에이전틱 엔지니어</text>
+                <text x="370" y="51" text-anchor="middle" fill="#93c5fd" font-size="11">(Intent Architect &amp; Outcome Auditor)</text>
+
+                <!-- C_t -->
+                <rect x="42" y="114" width="300" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                <text x="192" y="140" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">동적 컨텍스트 (𝒞ₜ)</text>
+                <text x="192" y="161" text-anchor="middle" fill="#334155" font-size="11">SKILL.md · AKU · 메모리 압축</text>
+
+                <!-- G -->
+                <rect x="398" y="114" width="300" height="66" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" />
+                <text x="548" y="140" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700">거버넌스 · 보안 경계 (𝒢)</text>
+                <text x="548" y="161" text-anchor="middle" fill="#475569" font-size="11">NHI 최소권한 · 샌드박스 · 정책 분리</text>
+
+                <!-- M -->
+                <rect x="130" y="232" width="212" height="64" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.8" />
+                <text x="236" y="258" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">확률적 추론 기판 (ℳ)</text>
+                <text x="236" y="278" text-anchor="middle" fill="#475569" font-size="11">Foundation / Reasoning Model</text>
+
+                <!-- H -->
+                <rect x="418" y="232" width="250" height="64" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" />
+                <text x="543" y="258" text-anchor="middle" fill="#115e59" font-size="13" font-weight="700">실행 하네스 (ℋ)</text>
+                <text x="543" y="278" text-anchor="middle" fill="#334155" font-size="11">장기 영속화 · 루프 제어 · 복구</text>
+
+                <!-- V -->
+                <rect x="42" y="356" width="300" height="66" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6" />
+                <text x="192" y="382" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="700">검증 오라클 (𝒱)</text>
+                <text x="192" y="403" text-anchor="middle" fill="#334155" font-size="11">결정론적 테스트 · 정적 분석 · 궤적 감사</text>
+
+                <!-- T -->
+                <rect x="398" y="356" width="300" height="66" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6" />
+                <text x="548" y="382" text-anchor="middle" fill="#14532d" font-size="13" font-weight="700">도구 · 에이전트 생태계 (𝒯)</text>
+                <text x="548" y="403" text-anchor="middle" fill="#334155" font-size="11">코드베이스 · DB · 외부 에이전트</text>
+
+                <!-- Arrows -->
+                <path d="M 245 62 L 192 110" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#s-arr-b)" />
+                <text x="112" y="90" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="600">1. 의도 명세 (I₀)</text>
+
+                <path d="M 495 62 L 548 110" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#s-arr-b)" />
+                <text x="622" y="90" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="600">5. 정책 · 예산 상한</text>
+
+                <path d="M 236 180 L 236 228" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#s-arr-b)" />
+                <text x="304" y="208" text-anchor="middle" fill="#475569" font-size="10">토큰 예산 내 주입</text>
+
+                <path d="M 326 232 L 438 182" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#s-arr-b)" />
+                <text x="394" y="220" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="600">제안 (aₜ)</text>
+
+                <path d="M 548 180 L 548 228" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#s-arr-t)" />
+                <text x="605" y="208" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="600">검증 통과</text>
+
+                <path d="M 672 114 L 672 37 L 570 37" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#s-arr-a)" />
+                <text x="646" y="27" text-anchor="middle" fill="#b45309" font-size="10" font-weight="600">승인 게이트</text>
+
+                <path d="M 548 300 L 548 352" fill="none" stroke="#0f766e" stroke-width="1.8" marker-start="url(#s-arr-t)" marker-end="url(#s-arr-t)" />
+                <text x="625" y="330" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="600">MCP / A2A</text>
+
+                <path d="M 448 296 L 296 353" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#s-arr-b)" />
+                <text x="372" y="316" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">관찰 (oₜ)</text>
+
+                <path d="M 80 356 L 80 184" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#s-arr-b)" />
+                <text x="60" y="270" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="600" transform="rotate(-90 60 270)">피드백 (vₜ)</text>
+
+                <path d="M 192 422 L 192 456 L 20 456 L 20 37 L 170 37" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#s-arr-a)" />
+                <text x="370" y="476" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="600">미해결 예외 · MRP 보고 (Human Escalation)</text>
+              </svg>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="card card-blue">
+                <h3 class="card-title">엔지니어링 자유도의 이동</h3>
+                <p>현업 및 응용 AI에서 에이전틱 엔지니어가 통제·최적화하는 주된 설계 변수는 <span class="math-inline" data-tex="\mathcal{M}"><math><mi>ℳ</mi></math></span> 내부 가중치가 아닌 <strong>외곽 5개 요소 <span class="math-inline" data-tex="(\mathcal{C}_t, \mathcal{H}, \mathcal{T}, \mathcal{V}, \mathcal{G})"><math><mo>(</mo><msub><mi>𝒞</mi><mi>t</mi></msub><mo>,</mo><mi>ℋ</mi><mo>,</mo><mi>𝒯</mi><mo>,</mo><mi>𝒱</mi><mo>,</mo><mi>𝒢</mi><mo>)</mo></math></span>의 공진화</strong>에 있다.</p>
+              </div>
+              <div class="card">
+                <h3 class="card-title">폐루프(Closed-Loop) 안정성</h3>
+                <ul>
+                  <li><strong>상단 루프:</strong> 인간의 의도 명세와 불변 정책 경계 설정</li>
+                  <li><strong>내부 순환:</strong> 추론–검증 통과–실행–관찰–오라클–컨텍스트 재큐레이션</li>
+                  <li><strong>에스컬레이션:</strong> 권한 위반 및 미해결 실패 시 즉각 인간 개입</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>08 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Five-Pillar Overview -->
+      <section class="slide" data-title="8. 에이전틱 엔지니어의 5대 핵심 소양 개요" data-notes="앞서 정의한 6-튜플과 인지공학 통찰을 5대 핵심 소양 프레임워크로 매핑합니다. 다음 슬라이드부터 각 소양의 구체적 이론과 산출물을 상세히 살펴보겠습니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">04 · Five-Pillar Competency Framework</span>
+          <span class="slide-tag">역량 분류 체계 개요</span>
+        </div>
+        <h2 class="slide-title">에이전틱 엔지니어가 갖추어야 할 5대 핵심 소양</h2>
+        <div class="slide-body">
+          <div class="grid-5" style="flex: 1;">
+            <div class="card card-blue">
+              <div class="pill pill-blue" style="align-self: flex-start;">Pillar 1 · I₀</div>
+              <h3 class="card-title" style="font-size: 15.5px;">의도 명세 및 문제 프레이밍</h3>
+              <p>모호한 목표의 계약화, APF 프레임, Workflow 대 Agent 선택, 자율성 보정</p>
+              <p style="margin-top: auto; font-size: 12.5px; color: #1e3a8a;"><strong>산출물:</strong> Behavioral Contract, APF 명세</p>
+            </div>
+            <div class="card" style="background: #f0f9ff; border-color: #bae6fd;">
+              <div class="pill" style="background: #e0f2fe; color: #075985; align-self: flex-start;">Pillar 2 · 𝒞ₜ</div>
+              <h3 class="card-title" style="font-size: 15.5px; color: #075985;">컨텍스트 · 지식 활성화</h3>
+              <p>Context Rot 및 축약 편향 제어, 모듈형 스킬 및 AKU, 점진적 공개 전략</p>
+              <p style="margin-top: auto; font-size: 12.5px; color: #075985;"><strong>산출물:</strong> SKILL.md, AGENTS.md</p>
+            </div>
+            <div class="card card-teal">
+              <div class="pill pill-teal" style="align-self: flex-start;">Pillar 3 · ℋ, 𝒯</div>
+              <h3 class="card-title" style="font-size: 15.5px;">하네스 · 프로토콜 오케스트레이션</h3>
+              <p>장기 영속화(초기화-실행), 오류 근절 폐루프, ACI 최적화, MCP·A2A</p>
+              <p style="margin-top: auto; font-size: 12.5px; color: #115e59;"><strong>산출물:</strong> Harness SDK, MCP/A2A</p>
+            </div>
+            <div class="card card-violet">
+              <div class="pill pill-violet" style="align-self: flex-start;">Pillar 4 · 𝒱</div>
+              <h3 class="card-title" style="font-size: 15.5px;">확률적 검증 · 궤적 관측가능성</h3>
+              <p>Eval-First 개발, pass@k · pass^k 계량, 궤적 감사, 회귀 하네스</p>
+              <p style="margin-top: auto; font-size: 12.5px; color: #4c1d95;"><strong>산출물:</strong> Eval Harness, Replay</p>
+            </div>
+            <div class="card card-amber">
+              <div class="pill pill-amber" style="align-self: flex-start;">Pillar 5 · 𝒢</div>
+              <h3 class="card-title" style="font-size: 15.5px;">경계 자율성 보안 · 인지 회복탄력성</h3>
+              <p>추론-정책 분리, OWASP/NIST NHI 방어, 공급망 위생, OOTL 극복</p>
+              <p style="margin-top: auto; font-size: 12.5px; color: #92400e;"><strong>산출물:</strong> Policy Guardrails, Matrix</p>
+            </div>
+          </div>
+          <div class="callout">
+            <div><strong>역량 축 이동:</strong> <em>"코드를 얼마나 빨리 짜는가?"</em> &rarr; <em>"의도를 정식화하고, 지식과 환경을 구조화하며, 확률적 실행을 결정론적으로 검증·통제할 수 있는가?"</em></div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>09 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Pillar 1 & Pillar 2 -->
+      <section class="slide" data-title="9. 제1·2소양: 의도 명세와 컨텍스트·지식 활성화" data-notes="제1소양에서는 에이전트의 보상 해킹을 막기 위한 APF와 자율성 슬라이더 설계를, 제2소양에서는 컨텍스트 부패를 막기 위한 ACE와 SKILL.md 기반 AKU 아키텍처를 강조합니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">04 · Competencies (Pillars 1 &amp; 2)</span>
+          <span class="slide-tag">I₀ &amp; 𝒞ₜ</span>
+        </div>
+        <h2 class="slide-title">제1소양(의도 명세) &amp; 제2소양(컨텍스트 · 지식 활성화)</h2>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card card-blue">
+              <h3 class="card-title">제1소양: 의도 명세 및 문제 프레이밍</h3>
+              <ul>
+                <li><strong>프레임리스 탈피 (APF, Park, 2026):</strong> 언더스페시피케이션 악용과 보상 해킹 방지를 위해 <em>전제조건–사후조건–불변식</em> 기반 <strong>행동 계약(Behavioral Contract)</strong> 정식화</li>
+                <li><strong>위상 선택 (Schluntz &amp; Zhang, 2024):</strong> 예측 가능한 경로는 <em>결정론적 워크플로우</em>, 고가변 탐색은 <em>자율 에이전트</em>로 분리 설계</li>
+                <li><strong>위험 비대칭성 기반 자율성 슬라이더:</strong>
+                  <br />가역적 탐색/초안 (Level 8–9) vs. 비가역적 배포/DB 마이그레이션 (Level 4–5, 인간 승인 필수)</li>
+              </ul>
+            </div>
+            <div class="card" style="background: #f0f9ff; border-color: #bae6fd;">
+              <h3 class="card-title" style="color: #075985;">제2소양: 컨텍스트 및 제도적 지식 활성화</h3>
+              <ul>
+                <li><strong>ACE 큐레이션 (Zhang et al., 2025):</strong> 단순 요약의 <em>축약 편향(Brevity Bias)</em>과 <em>컨텍스트 붕괴</em>를 막기 위해 생성–성찰–큐레이터 분리를 통한 델타(Delta) 증분 갱신</li>
+                <li><strong>원자적 지식 단위 (AKU, Bakal, 2026):</strong> 조직의 암묵지와 플레이북을 인간·에이전트가 공용하는 모듈형 <code>SKILL.md</code>로 자산화</li>
+                <li><strong>점진적 공개 (Gao et al., 2026; Badhe et al., 2026):</strong> 메타데이터 인덱스만 상시 노출하고, 맥락 일치 시 절차·스크립트·제약을 동적 로딩</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout-soft">
+            <strong>이중 가독성 아티팩트(Dual-Readability):</strong> <code>AGENTS.md</code>와 <code>SKILL.md</code>는 인간 동료의 코드 리뷰 가독성과 에이전트 추론기의 파싱 정확도를 동시에 충족하는 새로운 소프트웨어 산출물이다.
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>10 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Pillar 3 -->
+      <section class="slide" data-title="10. 제3소양: 하네스 및 프로토콜 오케스트레이션" data-notes="동일 모델이라도 하네스와 ACI에 따라 성능이 수 배 달라집니다. 초기화-실행 이원화, 오류 근절 루프, 그리고 MCP(수직)와 A2A(수평)의 2축 상호운용 설계가 제3소양의 핵심입니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">04 · Competency (Pillar 3)</span>
+          <span class="slide-tag">ℋ &amp; 𝒯</span>
+        </div>
+        <h2 class="slide-title">제3소양: 하네스 엔지니어링 및 프로토콜 기반 오케스트레이션</h2>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card card-teal">
+              <h3 class="card-title">장기 실행 하네스 &amp; ACI 설계</h3>
+              <ul>
+                <li><strong>이원화 패턴 (Young, 2025):</strong> 컨텍스트 소진과 성급한 완료 선언을 막기 위해 <em>초기화 에이전트</em>(환경·체크리스트 구성)와 <em>증분 실행 에이전트</em>(단위 구현·E2E 검증·Git 커밋) 분리</li>
+                <li><strong>오류 근절 폐루프 (Hashimoto, 2026):</strong> 반복 실패 등급(Failure Class)을 린터·타입체커·Pre-commit 훅으로 영구 차단</li>
+                <li><strong>에이전트-컴퓨터 인터페이스 (ACI, Yang et al., 2024):</strong> 절대 경로 강제, 편집 시 린트 피드백 내장 등 모델 특화 도구 어포던스 설계</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="card-title">수직(MCP) · 수평(A2A) 프로토콜 통합</h3>
+              <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin: 4px 0;">
+                <div style="font-weight: 700; color: #1e3a8a; margin-bottom: 6px;">수직 통합: Model Context Protocol (Anthropic, 2024)</div>
+                <div style="font-size: 13.8px; color: #334155;">에이전트(<span class="math-inline" data-tex="\mathcal{M}"><math><mi>ℳ</mi></math></span>) &harr; 로컬 파일·DB·API·개발 도구를 <span class="math-inline" data-tex="N \times M"><math><mi>N</mi><mo>&#x00D7;</mo><mi>M</mi></math></span> 글루 코드 없이 표준 클라이언트–서버로 연결</div>
+              </div>
+              <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 14px;">
+                <div style="font-weight: 700; color: #115e59; margin-bottom: 6px;">수평 통합: Agent2Agent Protocol (Google, 2025)</div>
+                <div style="font-size: 13.8px; color: #334155;">이종 에이전트 간 Agent Card 기반 역량 발견, 과업 협상·위임, 상태·인증 교환</div>
+              </div>
+              <p style="margin-top: 6px;">&rarr; 거대 단일 에이전트를 피하고 역할 분리를 통해 컨텍스트 오염을 격리하는 <strong>분산 인지 아키텍처</strong> 구현</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>11 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Pillar 4 -->
+      <section class="slide" data-title="11. 제4소양: 확률적 시스템 검증·평가 및 관측가능성" data-notes="확률적 모델은 매번 다른 경로를 타기 때문에 '한 번 잘 돌아갔다'는 감각은 무의미합니다. 평가 우선 개발과 결과·과정·회귀의 3계층 관측가능성을 갖춰야 합니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">04 · Competency (Pillar 4)</span>
+          <span class="slide-tag">𝒱 · Verification &amp; Observability</span>
+        </div>
+        <h2 class="slide-title">제4소양: 확률적 시스템 검증·평가 및 궤적 관측가능성</h2>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card card-violet">
+              <h3 class="card-title">Eval-First 개발과 V&amp;V로의 가치 이동</h3>
+              <ul>
+                <li><strong>가치의 역전 (Roychoudhury, 2025; Kang et al., 2026):</strong> 코드가 일회성 자원이 될수록 테스트와 검증 오라클(<span class="math-inline" data-tex="\mathcal{V}"><math><mi>𝒱</mi></math></span>)이 영구 자산으로 격상</li>
+                <li><strong>실행 기반 평가 철학 (SWE-bench, Jimenez et al., 2024):</strong> 에이전트 투입 <em>전에</em> 실패 재현 테스트, 불변식 스크립트, 스키마 계약을 먼저 구축하는 <strong>평가 주도 개발</strong></li>
+                <li><strong>위험 방어:</strong> 우연한 정답 통과나 테스트 자체 변조(Test Tampering) 탐지 필수</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="card-title">3계층 통계적 평가 및 궤적 텔레메트리</h3>
+              <ol>
+                <li><strong>결과 신뢰도 계량:</strong> 다회 시행 성공률 <span class="math-inline" data-tex="\text{pass}@k"><math><mtext>pass</mtext><mo>@</mo><mi>k</mi></math></span> 및 연속 일관성 지표 <span class="math-inline" data-tex="\text{pass}^k"><math><msup><mtext>pass</mtext><mi>k</mi></msup></math></span>, 지연 시간·비용 파레토 프론티어 분석</li>
+                <li><strong>궤적 감사 (Trajectory Auditing):</strong> 스텝별 사고 추적, 컨텍스트 스냅샷, 도구 인자 분산 추적 및 재생(Replay)을 통한 무음 실패(Silent Failure) 진단</li>
+                <li><strong>회귀 평가 하네스 (Huyen, 2025):</strong> 모델(<span class="math-inline" data-tex="\mathcal{M}"><math><mi>ℳ</mi></math></span>) 업그레이드 및 <code>SKILL.md</code> 수정 시 골든 데이터셋 자동 CI/CD 검증</li>
+              </ol>
+            </div>
+          </div>
+          <div class="callout">
+            <div><strong>핵심 격언:</strong> 확률적 시스템에서 <em>"한 번 성공했다"</em>는 것은 증거가 아니다. <strong>분포 수준의 일관성(<span class="math-inline" data-tex="\text{pass}^k"><math><msup><mtext>pass</mtext><mi>k</mi></msup></math></span>)과 궤적 투명성</strong>만이 신뢰의 근거다.</div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>12 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Pillar 5 -->
+      <section class="slide" data-title="12. 제5소양: 경계 자율성 보안 및 인지 회복탄력성" data-notes="자율 실행 에이전트는 안전 오류와 보안 공격이 동일한 파괴로 이어집니다. 추론과 정책을 구조적으로 분리하는 동시에, 엔지니어 스스로 제1원리 기초 체력을 지켜 Bainbridge의 역설을 극복해야 합니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">04 · Competency (Pillar 5)</span>
+          <span class="slide-tag">𝒢 · Security &amp; Cognitive Resilience</span>
+        </div>
+        <h2 class="slide-title">제5소양: 경계 자율성 거버넌스, 보안 및 인지적 회복탄력성</h2>
+        <div class="slide-body">
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <img src="images/fig_bounded_security_resilience.svg" alt="추론과 정책의 구조적 분리 기반 경계 자율성 보안 아키텍처" style="width: 100%; max-height: 260px; object-fit: contain;" />
+          </div>
+          <div class="grid-2" style="flex: 1;">
+            <div class="card card-amber" style="padding: 13px 16px;">
+              <h3 class="card-title" style="font-size: 15.5px;">추론–정책 분리 &amp; 공급망 위생</h3>
+              <ul style="gap: 4px;">
+                <li style="font-size: 13.8px;"><strong>OWASP Agentic Top 10:</strong> 목표 탈취(ASI01), 도구 오남용(ASI02), 스킬·MCP 공급망 침해(ASI04), 메모리 오염(ASI06)</li>
+                <li style="font-size: 13.8px;"><strong>NIST NHI 원칙:</strong> LLM이 조작할 수 없는 <strong>결정론적 정책 계층(<span class="math-inline" data-tex="\mathcal{G}"><math><mi>𝒢</mi></math></span>)</strong>에서 제로 상시권한·단기 토큰·동적 감쇠 강제</li>
+              </ul>
+            </div>
+            <div class="card" style="padding: 13px 16px;">
+              <h3 class="card-title" style="font-size: 15.5px;">자동화의 아이러니 극복: 인지 회복탄력성</h3>
+              <ul style="gap: 4px;">
+                <li style="font-size: 13.8px;"><strong>제1원리 체화:</strong> OS·네트워크·분산시스템·DB·AI 통계 기초로 10초 내 데드락·메모리 누수·가정 오류 판별</li>
+                <li style="font-size: 13.8px;"><strong>의도적 검증 마찰:</strong> 무비판 수용을 거부하고 생성 코드를 역공학하듯 독해·추론하는 능동적 주체성 유지</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>13 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: Maturity Model & Ph.D. Implications -->
+      <section class="slide" data-title="13. 역량 성숙도 모델 및 AI 박사과정 함의" data-notes="5대 소양의 통합 수준을 4단계 성숙도 모델로 정리하고, 인공지능 전공 박사과정생의 연구 주제 확장과 '연구 위생' 원칙, 대학원 커리큘럼 재편 방향을 제안합니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">05 · Discussion: Maturity &amp; Pedagogy</span>
+          <span class="slide-tag">성숙도 모델 · 박사과정 시사점</span>
+        </div>
+        <h2 class="slide-title">역량 성숙도 4단계 모델 &amp; AI 박사과정 연구·교육 시사점</h2>
+        <div class="slide-body">
+          <div class="grid-2-wide-left" style="flex: 0 0 auto; align-items: center;">
+            <table class="slide-table" style="font-size: 12.8px;">
+              <thead>
+                <tr>
+                  <th style="width: 26%;">성숙도 단계</th>
+                  <th style="width: 24%;">설계 범위</th>
+                  <th style="width: 50%;">핵심 작동 및 거버넌스 수준</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Lv 1. Ad-hoc</strong></td>
+                  <td><span class="math-inline" data-tex="\mathcal{C}_0"><math><msub><mi>𝒞</mi><mn>0</mn></msub></math></span></td>
+                  <td>바이브 코딩, 수동 육안 확인 (기술 부채 누적)</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv 2. Skill Builder</strong></td>
+                  <td><span class="math-inline" data-tex="\mathcal{C}_t + \mathcal{T}"><math><msub><mi>𝒞</mi><mi>t</mi></msub><mo>+</mo><mi>𝒯</mi></math></span></td>
+                  <td><code>SKILL.md</code> / <code>AGENTS.md</code>, 단위 테스트, 기본 MCP</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv 3. Harness Eng.</strong></td>
+                  <td><span class="math-inline" data-tex="\mathcal{C}_t + \mathcal{H} + \mathcal{T} + \mathcal{V}"><math><msub><mi>𝒞</mi><mi>t</mi></msub><mo>+</mo><mi>ℋ</mi><mo>+</mo><mi>𝒯</mi><mo>+</mo><mi>𝒱</mi></math></span></td>
+                  <td>장기 루프, 궤적 추적, <span class="math-inline" data-tex="\text{pass}@k"><math><mtext>pass</mtext><mo>@</mo><mi>k</mi></math></span>, 샌드박스</td>
+                </tr>
+                <tr style="background: #eff6ff;">
+                  <td><strong>Lv 4. Architect</strong></td>
+                  <td><span class="math-inline" data-tex="\mathcal{A}"><math><mi>𝒜</mi></math></span> 전체 + 인지</td>
+                  <td>전사 AKU 거버넌스, A2A 제로 트러스트, OOTL 방어</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="display: flex; align-items: center; justify-content: center;">
+              <img src="images/fig_five_pillars_radar.svg" alt="성숙도 단계별 5대 핵심 소양 프로파일 레이더 차트" style="width: 100%; max-height: 270px; object-fit: contain;" />
+            </div>
+          </div>
+
+          <div class="grid-3" style="flex: 1;">
+            <div class="card" style="padding: 13px 16px;">
+              <h3 class="card-title" style="font-size: 15px;">연구 패러다임 확장</h3>
+              <p style="font-size: 13.8px;"><strong>Model-Centric</strong>에서 모델+환경+오라클 폐루프를 함께 규명하는 <strong>System-Loop Centric</strong> 연구로 시야 확장</p>
+            </div>
+            <div class="card card-blue" style="padding: 13px 16px;">
+              <h3 class="card-title" style="font-size: 15px;">박사생 연구 위생 (Hygiene)</h3>
+              <p style="font-size: 13.8px;">실험 인프라 코딩은 위임하되, <strong>수학적 정식화·대조군·데이터 누수 검증·인과 해석</strong>은 연구자가 직접 통제</p>
+            </div>
+            <div class="card card-teal" style="padding: 13px 16px;">
+              <h3 class="card-title" style="font-size: 15px;">대학원 커리큘럼 재편</h3>
+              <p style="font-size: 13.8px;">ML/최적화 외에 ① 정형 검증 ② 분산 샌드박스·프로토콜 ③ 확률적 에이전트 평가 ④ 인지공학 통합 필수</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>에이전틱 엔지니어의 소양 고찰</span>
+          <span>14 / 15</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: Open Problems & Conclusion -->
+      <section class="slide slide-dark" data-title="14. 박사급 5대 미해결 난제 및 결론" data-notes="마지막으로 향후 5년간 AI 박사 학위 논문 주제로 유망한 5대 미해결 난제를 제시하고, '에이전트를 부리는 사람이 아니라 실패를 구조적으로 봉쇄하는 설계자'라는 결론으로 마무리합니다.">
+        <div class="slide-top">
+          <span class="slide-kicker">05 &amp; 06 · Open Research Agenda &amp; Conclusion</span>
+          <span class="slide-tag">박사급 후속 연구 및 결론</span>
+        </div>
+        <h2 class="slide-title">박사급 5대 미해결 난제와 결론</h2>
+        <div class="slide-body">
+          <div class="grid-5" style="flex: 0 0 auto;">
+            <div class="card-dark">
+              <h3 class="card-title">1. 확률 루프 형식 검증</h3>
+              <p style="font-size: 13.5px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55;">불확실한 <span class="math-inline" data-tex="\pi_\theta"><math><msub><mi>&#x03C0;</mi><mi>&#x03B8;</mi></msub></math></span> 루프의 불변성 보장과 유한 시간 수렴 상계(PAC Bounds)</p>
+            </div>
+            <div class="card-dark">
+              <h3 class="card-title">2. 자가 진화 하네스 합성</h3>
+              <p style="font-size: 13.5px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55;">실패 궤적 로그로부터 <code>AGENTS.md</code>·ACI·AKU를 자동 추론·최적화</p>
+            </div>
+            <div class="card-dark">
+              <h3 class="card-title">3. 초장기 기억 일관성</h3>
+              <p style="font-size: 13.5px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55;">오염된 가설 고착 방지 및 모순 지식의 선택적 갱신·망각 이론</p>
+            </div>
+            <div class="card-dark">
+              <h3 class="card-title">4. A2A 보안 · 메커니즘</h3>
+              <p style="font-size: 13.5px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55;">이종 에이전트 협업 시 암호학적 위임 검증과 공모 방지 게임이론</p>
+            </div>
+            <div class="card-dark">
+              <h3 class="card-title">5. 인지적 보정 인터페이스</h3>
+              <p style="font-size: 13.5px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55;">과신·경보 피로를 막는 적응형 자율성 슬라이더 및 설명가능한 궤적</p>
+            </div>
+          </div>
+
+          <div class="card-dark" style="border-color: rgba(59, 130, 246, 0.45); background: rgba(30, 58, 138, 0.25); padding: 20px 24px;">
+            <p style="font-size: 17.5px; line-height: 1.6; color: #ffffff; margin: 0 0 10px;">
+              <strong>결론 (Conclusion):</strong> 에이전틱 AI의 부상은 엔지니어링의 종말이 아니라 <strong>추상화 계층의 상향 이동</strong>이다. 미래의 탁월한 에이전틱 엔지니어는 에이전트를 가장 화려하게 부리는 사람이 아니라, <strong>컴퓨터 과학·AI 제1원리의 토대 위에 실패를 구조적으로 봉쇄하는 견고한 환경과 검증 체계를 설계하는 사람</strong>이다.
+            </p>
+            <p style="font-size: 12.8px; color: #94a3b8; margin: 0;">
+              <strong>주요 참고문헌:</strong> Bainbridge (1983) · Parasuraman et al. (2000) · Yao et al. (2023) · Jimenez et al. (2024) · Yang et al. (2024) · Schluntz &amp; Zhang (2024) · Hassan et al. (2025) · Hoda (2025) · Roychoudhury (2025) · Zhang et al. (2025) · Young (2025) · Park (2026) · Bakal (2026) · Kang et al. (2026) · Gao et al. (2026) · Badhe et al. (2026) · OWASP (2025) · NIST (2025)
+            </p>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>감사합니다 · Q&amp;A</span>
+          <span>15 / 15</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="발표자 노트">
+    <div class="notes-label">Speaker Notes (N키로 닫기)</div>
+    <div id="notesText"></div>
+  </aside>
+
+  <!-- Floating Controls -->
+  <nav class="controls-bar" id="controlsBar" aria-label="슬라이드 탐색 제어">
+    <button class="ctrl-btn" id="prevBtn" title="이전 슬라이드 (←)">◀</button>
+    <span class="slide-counter" id="slideCounter">01 / 15</span>
+    <div class="progress-track" id="progressTrack" title="클릭하여 위치 이동">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <button class="ctrl-btn" id="nextBtn" title="다음 슬라이드 (→)">▶</button>
+    <button class="ctrl-btn" id="gridBtn" title="전체 슬라이드 보기 (G)">그리드</button>
+    <button class="ctrl-btn" id="notesBtn" title="발표자 노트 보기 (N)">노트</button>
+    <button class="ctrl-btn" id="themeBtn" title="배경 톤 전환 (T)">배경</button>
+    <button class="ctrl-btn" id="fsBtn" title="전체 화면 (F)">전체화면</button>
+  </nav>
+
+  <!-- Overview Grid Overlay -->
+  <div class="overview-overlay" id="overviewOverlay" aria-label="전체 슬라이드 목차">
+    <div class="overview-header">
+      <h3>전체 슬라이드 보기 (15 Slides) — 클릭하여 이동 · ESC로 닫기</h3>
+      <button class="ctrl-btn active" id="closeGridBtn">닫기 (ESC)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="renderLatex()"></script>
+  <script>
+    (function () {
+      var stage = document.getElementById("stage");
+      var viewport = document.getElementById("deckViewport");
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+      var total = slides.length;
+      var current = 0;
+
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var counterEl = document.getElementById("slideCounter");
+      var progressTrack = document.getElementById("progressTrack");
+      var progressFill = document.getElementById("progressFill");
+      var gridBtn = document.getElementById("gridBtn");
+      var closeGridBtn = document.getElementById("closeGridBtn");
+      var overviewOverlay = document.getElementById("overviewOverlay");
+      var overviewGrid = document.getElementById("overviewGrid");
+      var notesBtn = document.getElementById("notesBtn");
+      var notesDrawer = document.getElementById("notesDrawer");
+      var notesText = document.getElementById("notesText");
+      var themeBtn = document.getElementById("themeBtn");
+      var fsBtn = document.getElementById("fsBtn");
+
+      function scaleStage() {
+        var pad = 28;
+        var vw = Math.max(window.innerWidth - pad, 320);
+        var vh = Math.max(window.innerHeight - pad, 240);
+        var scale = Math.min(vw / 1280, vh / 720);
+        viewport.style.transform = "scale(" + scale.toFixed(4) + ")";
+      }
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function showSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= total) index = total - 1;
+        current = index;
+
+        slides.forEach(function (s, i) {
+          s.classList.toggle("active", i === current);
+        });
+
+        counterEl.textContent = pad2(current + 1) + " / " + pad2(total);
+        progressFill.style.width = (((current + 1) / total) * 100).toFixed(1) + "%";
+        notesText.textContent = slides[current].getAttribute("data-notes") || "이 슬라이드에 등록된 발표자 노트가 없습니다.";
+
+        var thumbs = overviewGrid.querySelectorAll(".thumb-card");
+        thumbs.forEach(function (t, i) {
+          t.classList.toggle("current", i === current);
+        });
+
+        if (window.location.hash !== "#slide-" + (current + 1)) {
+          try {
+            history.replaceState(null, "", "#slide-" + (current + 1));
+          } catch (e) {}
+        }
+      }
+
+      function buildOverview() {
+        overviewGrid.innerHTML = "";
+        slides.forEach(function (s, i) {
+          var card = document.createElement("div");
+          card.className = "thumb-card" + (i === current ? " current" : "");
+          var kickerEl = s.querySelector(".slide-kicker");
+          var kicker = kickerEl ? kickerEl.textContent : "Cover";
+          var title = s.getAttribute("data-title") || ("Slide " + (i + 1));
+          card.innerHTML =
+            '<div class="thumb-num">SLIDE ' + pad2(i + 1) + '</div>' +
+            '<div class="thumb-title">' + title + '</div>' +
+            '<div class="thumb-kicker">' + kicker + '</div>';
+          card.addEventListener("click", function () {
+            showSlide(i);
+            toggleGrid(false);
+          });
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      function toggleGrid(force) {
+        var open = typeof force === "boolean" ? force : !overviewOverlay.classList.contains("open");
+        overviewOverlay.classList.toggle("open", open);
+        gridBtn.classList.toggle("active", open);
+      }
+
+      function toggleNotes() {
+        var open = !notesDrawer.classList.contains("open");
+        notesDrawer.classList.toggle("open", open);
+        notesBtn.classList.toggle("active", open);
+      }
+
+      function toggleTheme() {
+        stage.classList.toggle("light-ambient");
+        themeBtn.classList.toggle("active", stage.classList.contains("light-ambient"));
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      }
+
+      prevBtn.addEventListener("click", function () { showSlide(current - 1); });
+      nextBtn.addEventListener("click", function () { showSlide(current + 1); });
+      gridBtn.addEventListener("click", function () { toggleGrid(); });
+      closeGridBtn.addEventListener("click", function () { toggleGrid(false); });
+      notesBtn.addEventListener("click", toggleNotes);
+      themeBtn.addEventListener("click", toggleTheme);
+      fsBtn.addEventListener("click", toggleFullscreen);
+
+      progressTrack.addEventListener("click", function (e) {
+        var rect = progressTrack.getBoundingClientRect();
+        var ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+        var idx = Math.round(ratio * (total - 1));
+        showSlide(idx);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (overviewOverlay.classList.contains("open")) {
+          if (e.key === "Escape" || e.key === "g" || e.key === "G") {
+            e.preventDefault();
+            toggleGrid(false);
+          }
+          return;
+        }
+        if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+          e.preventDefault();
+          showSlide(current + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          showSlide(current - 1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          showSlide(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          showSlide(total - 1);
+        } else if (e.key === "g" || e.key === "G") {
+          e.preventDefault();
+          toggleGrid(true);
+        } else if (e.key === "n" || e.key === "N") {
+          e.preventDefault();
+          toggleNotes();
+        } else if (e.key === "t" || e.key === "T") {
+          e.preventDefault();
+          toggleTheme();
+        } else if (e.key === "f" || e.key === "F") {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
+      // Touch swipe support
+      var touchStartX = null;
+      stage.addEventListener("touchstart", function (e) {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener("touchend", function (e) {
+        if (touchStartX === null) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          showSlide(dx < 0 ? current + 1 : current - 1);
+        }
+        touchStartX = null;
+      }, { passive: true });
+
+      window.addEventListener("resize", scaleStage);
+      scaleStage();
+      buildOverview();
+
+      var hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      if (hashMatch) {
+        showSlide(parseInt(hashMatch[1], 10) - 1);
+      } else {
+        showSlide(0);
+      }
+    })();
+
+    function renderLatex() {
+      if (typeof window.katex === "undefined") return;
+      document.querySelectorAll("[data-tex]").forEach(function (el) {
+        var tex = el.getAttribute("data-tex");
+        var isDisplay = el.classList.contains("eq-banner") || el.classList.contains("eq-small");
+        try {
+          window.katex.render(tex, el, {
+            displayMode: isDisplay,
+            throwOnError: false
+          });
+        } catch (e) {}
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 370" role="img" aria-label="에이전틱 엔지니어 5대 소양 성숙도 4단계 레이더 차트">
+  <rect x="4" y="4" width="492" height="362" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="250" y="28" text-anchor="middle" fill="#0f172a" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="13.5" font-weight="800">성숙도 단계별 5대 핵심 소양 프로파일</text>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1">
+    <polygon points="250,82 356.5,159.4 315.8,284.6 184.2,284.6 143.5,159.4" />
+    <polygon points="250,110 329.9,168.0 299.4,262.0 200.6,262.0 170.1,168.0" stroke-dasharray="3 3" />
+    <polygon points="250,138 303.3,176.7 282.9,239.3 217.1,239.3 196.7,176.7" stroke-dasharray="3 3" />
+    <polygon points="250,166 276.6,185.3 266.5,216.7 233.5,216.7 223.4,185.3" stroke-dasharray="3 3" />
+  </g>
+  <g stroke="#cbd5e1" stroke-width="1">
+    <line x1="250" y1="194" x2="250" y2="82" />
+    <line x1="250" y1="194" x2="356.5" y2="159.4" />
+    <line x1="250" y1="194" x2="315.8" y2="284.6" />
+    <line x1="250" y1="194" x2="184.2" y2="284.6" />
+    <line x1="250" y1="194" x2="143.5" y2="159.4" />
+  </g>
+  <polygon points="250,87.6 348.0,162.2 312.5,280.1 187.5,280.1 147.7,160.8" fill="#1d4ed8" fill-opacity="0.18" stroke="#1d4ed8" stroke-width="2.2" />
+  <polygon points="250,113.4 329.9,168.0 306.0,271.0 196.1,268.3 180.8,171.5" fill="#0f766e" fill-opacity="0.2" stroke="#0f766e" stroke-width="2" />
+  <polygon points="250,138.0 316.0,172.5 277.6,232.1 223.7,230.2 215.9,182.9" fill="#0284c7" fill-opacity="0.15" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5 3" />
+  <polygon points="250,158.2 273.4,186.4 259.2,206.7 240.1,207.6 230.8,187.8" fill="#d97706" fill-opacity="0.25" stroke="#d97706" stroke-width="1.6" />
+  <text x="250" y="66" text-anchor="middle" fill="#1e3a8a" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">1. 의도 명세 · 프레이밍</text>
+  <text x="424" y="156" text-anchor="middle" fill="#075985" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">2. 컨텍스트 · AKU</text>
+  <text x="342" y="305" text-anchor="middle" fill="#115e59" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">3. 하네스 · MCP/A2A</text>
+  <text x="158" y="305" text-anchor="middle" fill="#4c1d95" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">4. 확률 검증 · V&amp;V</text>
+  <text x="76" y="156" text-anchor="middle" fill="#92400e" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">5. 보안 · 인지 탄력성</text>
+  <g transform="translate(34, 326)" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="10.8" font-weight="600">
+    <rect x="0" y="2" width="12" height="12" rx="2" fill="#d97706" fill-opacity="0.45" stroke="#d97706" />
+    <text x="17" y="12" fill="#334155">Lv 1. Ad-hoc</text>
+    <rect x="105" y="2" width="12" height="12" rx="2" fill="#0284c7" fill-opacity="0.3" stroke="#0284c7" />
+    <text x="122" y="12" fill="#334155">Lv 2. Skill Builder</text>
+    <rect x="235" y="2" width="12" height="12" rx="2" fill="#0f766e" fill-opacity="0.35" stroke="#0f766e" />
+    <text x="252" y="12" fill="#334155">Lv 3. Harness Eng.</text>
+    <rect x="368" y="2" width="12" height="12" rx="2" fill="#1d4ed8" fill-opacity="0.35" stroke="#1d4ed8" />
+    <text x="385" y="12" fill="#1e3a8a">Lv 4. Architect</text>
+  </g>
+</svg>
